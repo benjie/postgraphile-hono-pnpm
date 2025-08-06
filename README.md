@@ -55,6 +55,23 @@ Now for PostGraphile / hono:
 pnpm install --save postgraphile@beta @graphile/simplify-inflection@beta hono @hono/node-server
 ```
 
+### Handle pnpm's poor peerDependencies+dependencies support
+
+Because you're using `pnpm` you can't rely on the
+`peerDependencies`/`dependencies` behavior that would work in
+`npm` or `yarn` (despite
+[pnpm/pnpm#5210](https://github.com/pnpm/pnpm/pull/5210)), you must install
+all the other dependencies yourself:
+
+```sh
+# Do NOT do this for npm or yarn; it's only needed for pnpm
+pnpm install --save graphql pg postgraphile@beta @graphile/simplify-inflection@beta @dataplan/json@beta @dataplan/pg@beta grafast@beta grafserv@beta graphile-build@beta graphile-build-pg@beta graphile-config@beta pg-sql2@beta tamedevil@beta
+```
+
+When you update, you must update each of these with the same command.
+
+(Our advice is to use Yarn v4 rather than `pnpm` until pnpm solves this issue.)
+
 ### Set up required files
 
 Create `.env`:
