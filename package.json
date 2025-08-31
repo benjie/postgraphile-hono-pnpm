@@ -1,0 +1,33 @@
+{
+  "name": "postgraphile-hono-pnpm",
+  "version": "1.0.0",
+  "dependencies": {
+    "@graphile/simplify-inflection": "8.0.0-beta.8",
+    "@hono/node-server": "^1.19.1",
+    "graphql": "^16.11.0",
+    "hono": "^4.9.5",
+    "pg": "^8.16.3",
+    "postgraphile": "5.0.0-beta.48"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/benjie/postgraphile-hono-pnpm.git"
+  },
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/benjie/postgraphile-hono-pnpm/issues"
+  },
+  "homepage": "https://github.com/benjie/postgraphile-hono-pnpm#readme",
+  "private": true,
+  "scripts": {
+    "start": "node --env-file=./.env src/server.ts",
+    "build": "tsc",
+    "prod": "node dist/server.js"
+  },
+  "devDependencies": {
+    "@tsconfig/node24": "^24.0.1",
+    "@types/node": "^24.3.0",
+    "prettier": "^3.6.2",
+    "typescript": "^5.9.2"
+  }
+}
